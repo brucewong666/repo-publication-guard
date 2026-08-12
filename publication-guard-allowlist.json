@@ -1,0 +1,16 @@
+{
+  "ignore": [
+    {
+      "rule": "hardcoded-credential",
+      "path": "tests/test_scanner.py"
+    },
+    {
+      "rule": "absolute-user-path",
+      "path": "tests/test_scanner.py"
+    },
+    {
+      "rule": "enterprise-domain",
+      "path": "tests/test_scanner.py"
+    }
+  ]
+}

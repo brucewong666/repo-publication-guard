@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -e .
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q src tests
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build
+      - run: python -m build
+      - run: python -c "import pathlib,tarfile; a=next(pathlib.Path('dist').glob('*.tar.gz')); n=tarfile.open(a).getnames(); r=['CHANGELOG.md','CONTRIBUTING.md','SECURITY.md']; assert all(any(x.endswith('/'+y) for x in n) for y in r); assert any('/examples/' in x or '/fixtures/' in x for x in n)"
+      - run: python -m pip install --force-reinstall --no-deps dist/*.whl
+      - run: repo-publication-guard --version

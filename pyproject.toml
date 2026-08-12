@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repo-publication-guard"
+version = "0.1.0"
+description = "Read-only pre-publication safety checks for source repositories"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "repo-publication-guard contributors" }]
+dependencies = []
+
+[project.scripts]
+repo-publication-guard = "repo_publication_guard.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

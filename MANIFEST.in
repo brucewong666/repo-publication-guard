@@ -1,0 +1,10 @@
+include README.md LICENSE SECURITY.md CONTRIBUTING.md CHANGELOG.md
+include publication-guard-allowlist.json
+recursive-include examples *
+recursive-include fixtures *
+recursive-include tests *
+recursive-include .github *.yml *.yaml
+global-exclude *.py[cod] .DS_Store
+prune build
+prune dist
+prune __pycache__

@@ -1,0 +1,16 @@
+{
+  "large_file_bytes": 5242880,
+  "enterprise_domains": [
+    "engineering.example.test"
+  ],
+  "ignore": [
+    {
+      "rule": "binary-artifact",
+      "path": "fixtures/expected/tool.exe"
+    },
+    {
+      "rule": "enterprise-domain",
+      "path": "docs/migration-example.md"
+    }
+  ]
+}
